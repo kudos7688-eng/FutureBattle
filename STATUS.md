@@ -1,5 +1,15 @@
 # 現在地と次の作業
 
+## 2026-12-11 Claude（アセット候補の入手）：CC0素材を ThirdParty/ に配置（UE未取り込み）
+- ユーザー依頼で、再配布可能なCC0素材を入手して `ThirdParty/` に置いた。出典・取得日・SHA256（Poly HavenはファイルごとにMD5照合）・用途候補・未実施の作業は各フォルダのREADME.mdに記載。合計約53MB。
+  - `Kenney-ParticlePack`：発射炎・煙・火花・炎などの透過PNG 80枚（Niagara用）
+  - `Kenney-ImpactSounds`：着弾音・足音のOGG 130個／`Kenney-SciFiSounds`：爆発音・機関音のOGG 22個（抜粋）
+  - `PolyHaven-Props`：glTF 1kの8点（コンクリート製バリア2、軍用木箱2、弾薬箱、燃料缶、ドラム缶、岩）
+  - `ambientCG-Ground`：地面用PBR 1Kの5種（草、草まじりの土、泥、コンクリート、砂利）
+- 作業はクラウド環境（Linux）で行い、Source/Config/マップ/Contentは変更していない。UEへの取り込み、ビルド、試験、画面確認、性能測定は**未実施**。
+- 制限：バリアと岩はポリゴン数が多い（4万〜12万）。Poly Havenの法線はOpenGL形式なので、取り込み時にFlip Green Channelが必要。
+- 次の一手：Windows側でUEに取り込み（OGGが取り込めなければWAVに変換）→ 用途を決めてつなぎ込み → 兵の表示に影響する場合はT5の比較を測り直す。
+
 ## 2026-11-17 2時40分 Claude（経済・AI戦略）：情報活用と偵察組の片側試験、見張り所、対戦車班
 - **片側試験**（`Run-StrategyScreen -Fps 30`、基準＝新しい既定どうし r41f（偵察組は離れた見張り・130mで後退）、固定 claude-intel-r41、seed 9つ×A/D×入替×両チーム、各72戦）
 
